@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NURA — Inner Hijab Luxe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&family=Noto+Serif+Display:ital,wght@0,300;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-pale: #F5EDD8;
+    --ivory: #FAF6EF;
+    --deep: #1A1208;
+    --charcoal: #2C2416;
+    --brown-mid: #6B4F2A;
+    --text-muted: #8A7560;
+
+    /* Product Colors */
+    --color-krem: #E8D9C0;
+    --color-tembaga: #9B6A3C;
+    --color-onyx: #1C1C1C;
+    --color-titanium: #8A8C91;
+    --color-mauve: #C4A8B0;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ivory);
+    color: var(--deep);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed; top: 0; left: 0;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.3s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed; top: 0; left: 0;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.35s ease;
+    opacity: 0.6;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.22s; }
+  .delay-3 { transition-delay: 0.34s; }
+  .delay-4 { transition-delay: 0.46s; }
+  .delay-5 { transition-delay: 0.58s; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 60px;
+    transition: background 0.5s ease, padding 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(250,246,239,0.96);
+    backdrop-filter: blur(12px);
+    padding: 16px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: var(--deep);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    background: var(--deep);
+    padding: 12px 28px;
+    text-decoration: none;
+    border: 1px solid var(--deep);
+    transition: all 0.35s ease;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--deep);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 75% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(155,106,60,0.06) 0%, transparent 50%),
+      var(--ivory);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px),
+      repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 60px;
+    max-width: 700px;
+    padding-top: 80px;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 10vw, 130px);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--deep);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    line-height: 2;
+    color: var(--brown-mid);
+    max-width: 420px;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+  .btn-primary {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    background: var(--deep);
+    padding: 18px 44px;
+    text-decoration: none;
+    border: 1px solid var(--deep);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--gold);
+    transition: left 0.4s ease;
+    z-index: 0;
+  }
+  .btn-primary:hover::before { left: 0; }
+  .btn-primary:hover { color: var(--deep); border-color: var(--gold); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-ghost {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--deep);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost-line {
+    width: 32px; height: 1px;
+    background: currentColor;
+    transition: width 0.4s ease;
+  }
+  .btn-ghost:hover .btn-ghost-line { width: 52px; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 50%;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-img-frame {
+    width: 420px; height: 580px;
+    position: relative;
+    opacity: 0;
+    animation: fadeLeft 1.2s 0.4s forwards;
+  }
+  .hero-img-frame-border {
+    position: absolute;
+    top: -12px; right: -12px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--gold);
+    opacity: 0.4;
+  }
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #E8D5A3 0%, #C9A84C22 40%, #D4B896 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .hero-batik-overlay {
+    position: absolute; inset: 0;
+    background:
+      repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 8deg, rgba(201,168,76,0.04) 8deg, rgba(201,168,76,0.04) 10deg);
+    pointer-events: none;
+  }
+  .hero-product-label {
+    position: absolute;
+    bottom: 40px; left: -60px;
+    background: var(--deep);
+    color: var(--gold-light);
+    padding: 16px 24px;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    line-height: 1.8;
+  }
+  .hero-scroll-hint {
+    position: absolute; bottom: 40px; left: 60px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeUp 1s 1.4s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--deep);
+    padding: 20px 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .marquee-track {
+    display: flex; gap: 60px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    color: rgba(201,168,76,0.4);
+  }
+
+  /* SECTION HEADERS */
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--deep);
+  }
+
+  /* PRODUCT SECTION */
+  .product-section {
+    padding: 140px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-section::before {
+    content: 'NURA';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(120px, 18vw, 250px);
+    font-weight: 300;
+    color: rgba(201,168,76,0.04);
+    letter-spacing: 0.2em;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .product-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 80px;
+  }
+  .product-header-left { max-width: 520px; }
+  .product-title { font-size: clamp(40px, 5vw, 64px); }
+  .product-subtitle {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--text-muted);
+    margin-top: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  /* COLOR SELECTOR */
+  .product-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    position: relative; z-index: 1;
+  }
+  .product-image-area {
+    position: sticky; top: 120px;
+  }
+  .product-main-frame {
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-main-img {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .product-img-content {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 20px; height: 100%;
+  }
+  .product-silhouette {
+    width: 200px; height: 280px;
+    position: relative;
+  }
+  .corner-tl, .corner-br {
+    position: absolute;
+    width: 24px; height: 24px;
+  }
+  .corner-tl {
+    top: 0; left: 0;
+    border-top: 1px solid var(--gold);
+    border-left: 1px solid var(--gold);
+  }
+  .corner-br {
+    bottom: 0; right: 0;
+    border-bottom: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+  }
+  .product-name-overlay {
+    position: absolute; bottom: 30px; left: 30px; right: 30px;
+    background: rgba(26,18,8,0.85);
+    backdrop-filter: blur(8px);
+    padding: 20px 24px;
+    border-left: 2px solid var(--gold);
+  }
+  .product-name-overlay h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+  }
+  .product-name-overlay p {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* COLOR VARIANTS */
+  .color-variants {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 12px; margin-top: 24px;
+  }
+  .color-swatch {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    cursor: none;
+    position: relative;
+    transition: transform 0.3s ease;
+    border: 2px solid transparent;
+  }
+  .color-swatch::after {
+    content: '';
+    position: absolute; inset: -5px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .color-swatch.active::after { border-color: var(--gold); }
+  .color-swatch:hover { transform: scale(1.15); }
+
+  /* PRODUCT DETAILS */
+  .product-details { padding-top: 20px; }
+  .product-details-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--deep);
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .product-details-collection {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--deep);
+    margin-bottom: 32px;
+  }
+  .product-price span {
+    font-size: 13px;
+    font-family: 'Josefin Sans', sans-serif;
+    color: var(--text-muted);
+    vertical-align: super;
+    margin-right: 4px;
+  }
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, var(--gold-light), transparent);
+    margin: 28px 0;
+  }
+  .color-name-display {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--brown-mid);
+    margin-bottom: 16px;
+  }
+  .color-name-display strong {
+    color: var(--deep);
+    font-weight: 400;
+  }
+  .feature-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 14px;
+    margin-bottom: 36px;
+  }
+  .feature-list li {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--charcoal);
+    display: flex; align-items: flex-start; gap: 14px;
+    line-height: 1.8;
+  }
+  .feature-list li::before {
+    content: '';
+    display: block;
+    flex-shrink: 0;
+    width: 16px; height: 1px;
+    background: var(--gold);
+    margin-top: 9px;
+  }
+  .buy-actions { display: flex; flex-direction: column; gap: 14px; }
+  .btn-buy-wa {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    background: var(--deep);
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 20px 36px;
+    text-decoration: none;
+    border: 1px solid var(--deep);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-buy-wa::before {
+    content: '';
+    position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, var(--gold), #B8892A);
+    transition: left 0.4s ease; z-index: 0;
+  }
+  .btn-buy-wa:hover::before { left: 0; }
+  .btn-buy-wa:hover { color: var(--deep); border-color: var(--gold); }
+  .btn-buy-wa span { position: relative; z-index: 1; }
+  .btn-buy-wa svg { position: relative; z-index: 1; }
+  .btn-buy-ig {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    background: transparent;
+    color: var(--deep);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    text-decoration: none;
+    border: 1px solid rgba(26,18,8,0.3);
+    transition: all 0.4s ease;
+  }
+  .btn-buy-ig:hover { border-color: var(--gold); color: var(--gold); }
+  .social-row {
+    display: flex; align-items: center; gap: 16px;
+    margin-top: 8px;
+  }
+  .social-row-label {
+    font-size: 9px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .social-mini {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; color: var(--deep);
+    transition: all 0.3s;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .social-mini:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--deep);
+  }
+
+  /* BRAND STORY */
+  .story-section {
+    padding: 140px 60px;
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .story-bg-element {
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 50%;
+  }
+  .story-bg-element-2 {
+    position: absolute;
+    bottom: -150px; left: -80px;
+    width: 400px; height: 400px;
+    border: 1px solid rgba(201,168,76,0.06);
+    border-radius: 50%;
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .story-left .section-eyebrow { color: var(--gold); }
+  .story-left .section-eyebrow::before { background: var(--gold); }
+  .story-title {
+    font-size: clamp(36px, 4vw, 56px);
+    color: var(--gold-light);
+  }
+  .story-text {
+    font-size: 13px;
+    line-height: 2.2;
+    color: rgba(245,237,216,0.6);
+    margin-top: 28px;
+    letter-spacing: 0.05em;
+  }
+  .story-text em {
+    color: var(--gold);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+  }
+  .story-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-top: 52px;
+  }
+  .stat-box {
+    padding: 28px;
+    border: 1px solid rgba(201,168,76,0.15);
+    transition: border-color 0.3s;
+  }
+  .stat-box:hover { border-color: rgba(201,168,76,0.4); }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245,237,216,0.4);
+    margin-top: 8px;
+  }
+  .story-right {
+    position: relative;
+  }
+  .story-img-frame {
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #2C2416 0%, #3D2E14 50%, #1A1208 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .story-img-frame::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 6deg, rgba(201,168,76,0.03) 6deg, rgba(201,168,76,0.03) 8deg);
+  }
+  .story-img-frame-text {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 40px;
+    background: linear-gradient(to top, rgba(26,18,8,0.95), transparent);
+  }
+  .story-craft-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.4;
+  }
+  .story-frame-accent {
+    position: absolute; top: -20px; right: -20px;
+    width: 120px; height: 120px;
+    border: 1px solid var(--gold);
+    opacity: 0.2;
+  }
+
+  /* CRAFTSMANSHIP PILLS */
+  .craft-tags {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 32px;
+  }
+  .craft-tag {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section {
+    padding: 140px 60px;
+    background: var(--gold-pale);
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials-section::before {
+    content: '"';
+    position: absolute;
+    top: 40px; left: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 300px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .testimonials-header { text-align: center; margin-bottom: 80px; }
+  .testimonials-title { font-size: clamp(36px, 4vw, 52px); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .testimonial-card {
+    background: var(--ivory);
+    padding: 44px 36px;
+    position: relative;
+    transition: transform 0.4s ease;
+  }
+  .testimonial-card:hover { transform: translateY(-8px); }
+  .testimonial-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.5s ease;
+  }
+  .testimonial-card:hover::before { width: 100%; }
+  .testimonial-stars {
+    display: flex; gap: 4px; margin-bottom: 20px;
+  }
+  .star {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--charcoal);
+    margin-bottom: 28px;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.05));
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep);
+    font-weight: 400;
+  }
+  .author-city {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-top: 3px;
+  }
+
+  /* SOCIAL SECTION */
+  .social-section {
+    padding: 120px 60px;
+    background: var(--deep);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .social-section::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 48px,
+      rgba(201,168,76,0.02) 48px, rgba(201,168,76,0.02) 49px
+    );
+    pointer-events: none;
+  }
+  .social-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 300;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+  .social-title em { color: var(--gold); font-style: italic; }
+  .social-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245,237,216,0.4);
+    margin-bottom: 64px;
+    position: relative; z-index: 1;
+  }
+  .social-platforms {
+    display: flex; align-items: center; justify-content: center;
+    gap: 20px; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .platform-card {
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    padding: 36px 44px;
+    border: 1px solid rgba(201,168,76,0.15);
+    text-decoration: none;
+    transition: all 0.4s ease;
+    min-width: 160px;
+    position: relative;
+    overflow: hidden;
+  }
+  .platform-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 0;
+    background: rgba(201,168,76,0.06);
+    transition: height 0.4s ease;
+    z-index: 0;
+  }
+  .platform-card:hover::before { height: 100%; }
+  .platform-card:hover { border-color: rgba(201,168,76,0.4); }
+  .platform-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .platform-icon svg { width: 28px; height: 28px; }
+  .platform-name {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    position: relative; z-index: 1;
+  }
+  .platform-desc {
+    font-size: 10px;
+    color: rgba(245,237,216,0.35);
+    letter-spacing: 0.1em;
+    text-align: center;
+    position: relative; z-index: 1;
+  }
+  .platform-main {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.04);
+  }
+  .wa-float {
+    position: fixed; bottom: 32px; right: 32px;
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 200;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.35);
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: waPulse 3s ease-in-out infinite;
+  }
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(37,211,102,0.5);
+  }
+  .wa-float svg { width: 28px; height: 28px; }
+
+  /* FOOTER */
+  footer {
+    background: #0E0B05;
+    padding: 80px 60px 40px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 80px; margin-bottom: 60px;
+  }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .footer-brand-tagline {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245,237,216,0.3);
+    line-height: 2;
+  }
+  .footer-col-title {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .footer-links a {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: rgba(245,237,216,0.4);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+  .footer-copy {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(245,237,216,0.2);
+  }
+  .footer-copy span { color: var(--gold); }
+  .footer-social-row { display: flex; gap: 12px; }
+  .footer-social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 9px; letter-spacing: 0.1em; color: rgba(245,237,216,0.4);
+  }
+  .footer-social-link:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--deep);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.7); }
+  }
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.35); }
+    50% { box-shadow: 0 8px 48px rgba(37,211,102,0.6); }
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* PRODUCT IMAGE ILLUSTRATIONS */
+  .hijab-illustration {
+    width: 180px; height: 220px;
+    position: relative;
+    margin: 0 auto;
+  }
+  .hijab-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    transition: background 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .hijab-body {
+    width: 160px; height: 130px;
+    border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    transition: background 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .hijab-fold {
+    width: 100px; height: 60px;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    position: absolute;
+    top: 80px; left: 50%; transform: translateX(-50%);
+    transition: background 0.8s cubic-bezier(0.4,0,0.2,1);
+    opacity: 0.6;
+  }
+  .product-image-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(26,18,8,0.5);
+    text-align: center;
+    margin-top: 24px;
+    letter-spacing: 0.1em;
+    transition: color 0.8s;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 20px 32px; }
+    nav.scrolled { padding: 14px 32px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 100px 32px 80px; }
+    .hero-visual { display: none; }
+    .product-section { padding: 80px 32px; }
+    .product-showcase { grid-template-columns: 1fr; }
+    .product-image-area { position: relative; top: auto; }
+    .story-section { padding: 80px 32px; }
+    .story-grid { grid-template-columns: 1fr; gap: 60px; }
+    .testimonials-section { padding: 80px 32px; }
+    .testimonials-grid { grid-template-columns: 1fr; gap: 2px; }
+    .social-section { padding: 80px 32px; }
+    footer { padding: 60px 32px 32px; }
+    .footer-top { grid-template-columns: 1fr; gap: 48px; }
+    .product-header { flex-direction: column; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/6281234567890?text=Halo%20Nura!%20Saya%20tertarik%20dengan%20Inner%20Hijab%20Nura.%20Bisa%20bantu%20saya%3F" target="_blank" class="wa-float" title="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">N<span>U</span>RA</a>
+  <ul class="nav-links">
+    <li><a href="#produk">Koleksi</a></li>
+    <li><a href="#cerita">Tentang Kami</a></li>
+    <li><a href="#testimoni">Ulasan</a></li>
+    <li><a href="#sosial">Ikuti Kami</a></li>
+  </ul>
+  <a href="https://wa.me/6281234567890?text=Halo%20Nura!%20Saya%20ingin%20memesan." target="_blank" class="nav-cta">Beli Sekarang</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Inner Hijab Premium Indonesia</div>
+    <h1 class="hero-title">
+      Menutup<br>dengan <em>Anggun</em>
+    </h1>
+    <p class="hero-subtitle">
+      Nura hadir sebagai perpaduan warisan budaya Nusantara dengan kehalusan kain premium — dirancang untuk muslimah modern yang menghargai kenyamanan sekaligus keindahan.
+    </p>
+    <div class="hero-actions">
+      <a href="#produk" class="btn-primary"><span>Lihat Koleksi</span></a>
+      <a href="#cerita" class="btn-ghost">
+        <div class="btn-ghost-line"></div>
+        Kisah Kami
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-frame">
+      <div class="hero-img-placeholder">
+        <div class="hijab-illustration">
+          <div class="hijab-circle" style="background: linear-gradient(135deg, #C9A84C, #E8D5A3);"></div>
+          <div class="hijab-fold" style="background: linear-gradient(180deg, #B8892A, #C9A84C);"></div>
+          <div class="hijab-body" style="background: linear-gradient(180deg, #C9A84C, #9B7A35);"></div>
+        </div>
+        <div class="product-img-content">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:rgba(26,18,8,0.5);letter-spacing:0.15em;">Premium Inner Collection</p>
+        </div>
+      </div>
+      <div class="hero-batik-overlay"></div>
+      <div class="hero-img-frame-border"></div>
+      <div class="hero-product-label">
+        Koleksi Perdana<br>5 Pilihan Warna Eksklusif
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    Gulir ke bawah
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Premium Inner Hijab</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">Warisan Nusantara</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">Kenyamanan Tanpa Kompromi</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">Dibuat dengan Cinta</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">Eksklusif &amp; Elegan</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">5 Warna Pilihan</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">Premium Inner Hijab</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">Warisan Nusantara</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">Kenyamanan Tanpa Kompromi</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">Dibuat dengan Cinta</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">Eksklusif &amp; Elegan</span>
+    <span class="marquee-dot">&#9670;</span>
+    <span class="marquee-item">5 Warna Pilihan</span>
+    <span class="marquee-dot">&#9670;</span>
+  </div>
+</div>
+
+<!-- PRODUCT SECTION -->
+<section class="product-section" id="produk">
+  <div class="product-header">
+    <div class="product-header-left">
+      <div class="section-eyebrow reveal">Koleksi Perdana</div>
+      <h2 class="section-title product-title reveal delay-1">
+        Nura<br><em style="font-style:italic;color:var(--gold);">Silk Series</em>
+      </h2>
+      <p class="product-subtitle reveal delay-2">
+        Ciput inner hijab premium dengan material lembut menyerap keringat, dirancang khusus untuk memeluk kepala dengan nyaman sepanjang hari.
+      </p>
+    </div>
+    <div class="reveal delay-3" style="text-align:right;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:300;color:rgba(201,168,76,0.15);line-height:1;letter-spacing:-0.02em;">01</div>
+      <div style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--text-muted);">Satu Seri, Lima Jiwa</div>
+    </div>
+  </div>
+
+  <div class="product-showcase">
+    <!-- LEFT: Product Image -->
+    <div class="product-image-area reveal-left">
+      <div class="product-main-frame">
+        <div class="product-main-img" id="productMainImg">
+          <div class="product-img-content" style="width:100%;height:100%;align-items:center;justify-content:center;padding:40px;display:flex;flex-direction:column;gap:16px;">
+            <div class="hijab-illustration" style="width:220px;height:280px;">
+              <div class="hijab-circle" id="hijabCircle" style="width:140px;height:140px;background:linear-gradient(135deg,#E8D9C0,#D4C4A8);"></div>
+              <div class="hijab-fold" id="hijabFold" style="width:120px;height:70px;top:96px;background:linear-gradient(180deg,#D4C4A8,#C5B090);opacity:0.65;"></div>
+              <div class="hijab-body" id="hijabBody" style="width:190px;height:160px;background:linear-gradient(180deg,#E8D9C0,#C5B090);"></div>
+            </div>
+          </div>
+        </div>
+        <div class="corner-tl" style="position:absolute;top:20px;left:20px;z-index:2;"></div>
+        <div class="corner-br" style="position:absolute;bottom:20px;right:20px;z-index:2;"></div>
+        <div class="product-name-overlay">
+          <h3 id="activeColorName">Krem Sutra</h3>
+          <p id="activeColorDesc">Ivory Cream — Kemewahan yang Abadi</p>
+        </div>
+      </div>
+      <div class="color-variants" id="colorVariants">
+        <div class="color-swatch active" style="background:var(--color-krem);" data-color="krem" title="Krem Sutra"></div>
+        <div class="color-swatch" style="background:var(--color-tembaga);" data-color="tembaga" title="Tembaga Jawa"></div>
+        <div class="color-swatch" style="background:var(--color-onyx);" data-color="onyx" title="Onyx Hitam"></div>
+        <div class="color-swatch" style="background:var(--color-titanium);" data-color="titanium" title="Titanium Abu"></div>
+        <div class="color-swatch" style="background:var(--color-mauve);" data-color="mauve" title="Mauve Rosé"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-muted);">Pilih Warna</span>
+        <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);">5 Tersedia</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Product Details -->
+    <div class="product-details">
+      <div class="reveal">
+        <div class="product-details-collection">Koleksi Nura &mdash; Silk Series 2025</div>
+        <h2 class="product-details-title">Ciput Inner Hijab<br>Premium</h2>
+      </div>
+      <div class="divider reveal delay-1"></div>
+      <div class="reveal delay-1">
+        <div class="product-price">
+          <span>Rp</span>85.000
+        </div>
+        <div class="color-name-display">
+          Warna Dipilih: <strong id="colorNameText">Krem Sutra</strong>
+        </div>
+      </div>
+      <div class="divider reveal delay-2"></div>
+      <ul class="feature-list reveal delay-2">
+        <li>Material Spandex Premium 4-Way Stretch — terasa lembut seperti sutra di kulit kepala</li>
+        <li>Jahitan flat-lock tersembunyi — bebas dari tekanan dan iritasi sepanjang hari</li>
+        <li>Desain anti-geser dengan grip lembut — tetap rapi meski beraktivitas tinggi</li>
+        <li>Menyerap keringat dengan cepat — kepala tetap segar dan nyaman</li>
+        <li>Tersedia dalam 5 pilihan warna eksklusif yang terinspirasi warisan Nusantara</li>
+      </ul>
+      <div class="buy-actions reveal delay-3">
+        <a href="https://wa.me/6281234567890?text=Halo%20Nura!%20Saya%20ingin%20memesan%20Ciput%20Inner%20Hijab%20Nura%20Silk%20Series.%20Warna%20pilihan%20saya%3A%20" target="_blank" class="btn-buy-wa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span>Pesan via WhatsApp</span>
+        </a>
+        <a href="https://www.instagram.com/nura.hijab/" target="_blank" class="btn-buy-ig">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          Lihat di Instagram
+        </a>
+        <div class="social-row">
+          <span class="social-row-label">Juga tersedia di:</span>
+          <a href="https://www.tiktok.com/@nura.hijab" target="_blank" class="social-mini" title="TikTok">TK</a>
+          <a href="https://shopee.co.id/nura.hijab" target="_blank" class="social-mini" title="Shopee">SP</a>
+          <a href="https://www.instagram.com/nura.hijab/" target="_blank" class="social-mini" title="Instagram">IG</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section class="story-section" id="cerita">
+  <div class="story-bg-element"></div>
+  <div class="story-bg-element-2"></div>
+  <div class="story-grid">
+    <div class="story-left">
+      <div class="section-eyebrow reveal">Kisah Kami</div>
+      <h2 class="section-title story-title reveal delay-1">
+        Warisan yang<br>Bertransformasi<br>menjadi <em style="font-style:italic;color:var(--gold);">Gaya</em>
+      </h2>
+      <p class="story-text reveal delay-2">
+        Nura lahir dari keyakinan bahwa <em>kemuliaan berhijab</em> tidak harus mengorbankan kenyamanan dan estetika. Terinspirasi dari kehalusan tenun Nusantara dan keanggunan muslimah Indonesia modern, kami menciptakan inner hijab yang bukan sekadar alas — tetapi sebuah pernyataan diri.
+      </p>
+      <p class="story-text reveal delay-3" style="margin-top:16px;">
+        Setiap jahitan dalam Nura membawa semangat pengrajin lokal, perpaduan tradisi dengan teknologi kain masa kini, demi memberikan pengalaman berhijab yang benar-benar <em>sempurna</em>.
+      </p>
+      <div class="craft-tags reveal delay-3">
+        <span class="craft-tag">Kain Premium</span>
+        <span class="craft-tag">Buatan Indonesia</span>
+        <span class="craft-tag">Anti Slip</span>
+        <span class="craft-tag">Breathable</span>
+        <span class="craft-tag">Flat Seam</span>
+        <span class="craft-tag">4-Way Stretch</span>
+      </div>
+      <div class="story-stats reveal delay-4">
+        <div class="stat-box">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Warna Eksklusif</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Premium Material</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Seri Perdana</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">&#8734;</div>
+          <div class="stat-label">Dedikasi & Cinta</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-right reveal-right">
+      <div class="story-img-frame">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;padding:40px;">
+          <div style="display:flex;gap:20px;">
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--color-krem),#C5B090);opacity:0.8;"></div>
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--color-tembaga),#7A4E20);opacity:0.8;"></div>
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--color-onyx),#3A3A3A);opacity:0.8;"></div>
+          </div>
+          <div style="display:flex;gap:20px;margin-left:40px;">
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--color-titanium),#6B6E73);opacity:0.8;"></div>
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--color-mauve),#A8808E);opacity:0.8;"></div>
+          </div>
+          <div style="width:2px;height:40px;background:rgba(201,168,76,0.3);"></div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(201,168,76,0.5);text-align:center;">Lima Warna, Satu Keanggunan</div>
+        </div>
+        <div class="story-img-frame-text">
+          <p class="story-craft-label">"Karena setiap<br>muslimah berhak<br>tampil sempurna."</p>
+        </div>
+      </div>
+      <div class="story-frame-accent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimoni">
+  <div class="testimonials-header">
+    <div class="section-eyebrow reveal" style="justify-content:center;">
+      <span>Ulasan Pelanggan</span>
+    </div>
+    <h2 class="section-title testimonials-title reveal delay-1">Yang Mereka <em style="font-style:italic;color:var(--gold);">Rasakan</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal delay-1">
+      <div class="testimonial-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+      </div>
+      <p class="testimonial-text">"Baru pertama kali pakai ciput yang benar-benar tidak bergeser sama sekali. Kainnya terasa seperti tidak pakai apa-apa, sangat ringan dan adem."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Annisa R.</div>
+          <div class="author-city">Jakarta Selatan</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal delay-2">
+      <div class="testimonial-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+      </div>
+      <p class="testimonial-text">"Warna Mauve Rose-nya cantik banget, elegan tapi tetap natural. Jahitannya rapi dan halus, terasa premium dari pertama kali pegang."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Siti Nuraini</div>
+          <div class="author-city">Surabaya</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal delay-3">
+      <div class="testimonial-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+      </div>
+      <p class="testimonial-text">"Sudah coba banyak merek ciput, tapi Nura beda. Ramping di kepala, tidak menambah volume berlebih, dan benar-benar nyaman seharian kerja."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">F</div>
+        <div>
+          <div class="author-name">Farah D.</div>
+          <div class="author-city">Bandung</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL / PLATFORM SECTION -->
+<section class="social-section" id="sosial">
+  <h2 class="social-title reveal">Temukan <em>Nura</em><br>di Mana Saja</h2>
+  <p class="social-subtitle reveal delay-1">Ikuti perjalanan kami &mdash; konten eksklusif, tips berhijab, dan penawaran spesial</p>
+  <div class="social-platforms">
+    <a href="https://www.instagram.com/nura.hijab/" target="_blank" class="platform-card platform-main reveal delay-1">
+      <div class="platform-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="#C9A84C" stroke="none"/>
+        </svg>
+      </div>
+      <div class="platform-name">Instagram</div>
+      <div class="platform-desc">Pusat utama<br>@nura.hijab</div>
+    </a>
+    <a href="https://wa.me/6281234567890" target="_blank" class="platform-card reveal delay-2">
+      <div class="platform-icon">
+        <svg viewBox="0 0 24 24" fill="#C9A84C">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </div>
+      <div class="platform-name">WhatsApp</div>
+      <div class="platform-desc">Pesan langsung<br>via chat</div>
+    </a>
+    <a href="https://www.tiktok.com/@nura.hijab" target="_blank" class="platform-card reveal delay-3">
+      <div class="platform-icon">
+        <svg viewBox="0 0 24 24" fill="#C9A84C">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.11 8.11 0 004.76 1.52V6.76a4.85 4.85 0 01-.99-.07z"/>
+        </svg>
+      </div>
+      <div class="platform-name">TikTok</div>
+      <div class="platform-desc">Video & konten<br>@nura.hijab</div>
+    </a>
+    <a href="https://shopee.co.id/nura.hijab" target="_blank" class="platform-card reveal delay-4">
+      <div class="platform-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </div>
+      <div class="platform-name">Shopee</div>
+      <div class="platform-desc">Belanja online<br>terpercaya</div>
+    </a>
+  </div>
+  <div class="reveal delay-5" style="margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:20px;">
+    <div style="width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);"></div>
+    <a href="https://wa.me/6281234567890?text=Halo%20Nura!%20Saya%20ingin%20memesan%20Inner%20Hijab%20Nura." target="_blank" class="btn-primary" style="font-size:11px;letter-spacing:0.3em;">
+      <span>Pesan Sekarang via WhatsApp</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">NURA</div>
+      <div class="footer-brand-tagline">
+        Inner Hijab Premium<br>
+        Warisan Nusantara &mdash; Untuk Muslimah Modern<br>
+        <br>
+        Dibuat dengan cinta di Indonesia
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Temukan Kami</div>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/nura.hijab/" target="_blank">Instagram</a></li>
+        <li><a href="https://wa.me/6281234567890" target="_blank">WhatsApp</a></li>
+        <li><a href="https://www.tiktok.com/@nura.hijab" target="_blank">TikTok</a></li>
+        <li><a href="https://shopee.co.id/nura.hijab" target="_blank">Shopee</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Layanan</div>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/6281234567890" target="_blank">Konsultasi Produk</a></li>
+        <li><a href="https://wa.me/6281234567890" target="_blank">Pemesanan Custom</a></li>
+        <li><a href="https://wa.me/6281234567890" target="_blank">Reseller / Wholesale</a></li>
+        <li><a href="https://wa.me/6281234567890" target="_blank">Hubungi Kami</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">
+      &copy; 2025 <span>NURA</span> — Inner Hijab Luxe. All rights reserved.
+    </div>
+    <div class="footer-social-row">
+      <a href="https://www.instagram.com/nura.hijab/" target="_blank" class="footer-social-link" title="Instagram">IG</a>
+      <a href="https://wa.me/6281234567890" target="_blank" class="footer-social-link" title="WhatsApp">WA</a>
+      <a href="https://www.tiktok.com/@nura.hijab" target="_blank" class="footer-social-link" title="TikTok">TK</a>
+      <a href="https://shopee.co.id/nura.hijab" target="_blank" class="footer-social-link" title="Shopee">SP</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom Cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .color-swatch').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+      cursorRing.style.transform = 'translate(-50%,-50%) scale(1.5)';
+      cursorRing.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      cursorRing.style.transform = 'translate(-50%,-50%) scale(1)';
+      cursorRing.style.opacity = '0.6';
+    });
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Scroll Reveal
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Color Variants
+  const colorData = {
+    krem: {
+      name: 'Krem Sutra',
+      desc: 'Ivory Cream — Kemewahan yang Abadi',
+      circle: 'linear-gradient(135deg,#E8D9C0,#D4C4A8)',
+      fold: 'linear-gradient(180deg,#D4C4A8,#C5B090)',
+      body: 'linear-gradient(180deg,#E8D9C0,#C5B090)',
+      bg: 'linear-gradient(135deg,#F5EDD8,#EDE0C4)'
+    },
+    tembaga: {
+      name: 'Tembaga Jawa',
+      desc: 'Javanese Copper — Akar & Keberanian',
+      circle: 'linear-gradient(135deg,#C4834A,#9B6A3C)',
+      fold: 'linear-gradient(180deg,#A0602C,#7A4E20)',
+      body: 'linear-gradient(180deg,#C4834A,#8C5A2A)',
+      bg: 'linear-gradient(135deg,#F0E0D0,#E5CBBA)'
+    },
+    onyx: {
+      name: 'Onyx Hitam',
+      desc: 'Deep Onyx — Misteri & Ketegasan',
+      circle: 'linear-gradient(135deg,#3C3C3C,#1C1C1C)',
+      fold: 'linear-gradient(180deg,#2A2A2A,#111)',
+      body: 'linear-gradient(180deg,#3C3C3C,#1A1A1A)',
+      bg: 'linear-gradient(135deg,#E8E8E8,#D0D0D0)'
+    },
+    titanium: {
+      name: 'Titanium Abu',
+      desc: 'Cool Titanium — Modern & Elegan',
+      circle: 'linear-gradient(135deg,#AAACB1,#8A8C91)',
+      fold: 'linear-gradient(180deg,#8E9095,#70737A)',
+      body: 'linear-gradient(180deg,#AAACB1,#7C7F86)',
+      bg: 'linear-gradient(135deg,#EBEBEC,#D8D9DC)'
+    },
+    mauve: {
+      name: 'Mauve Rose',
+      desc: 'Dusty Mauve — Kelembutan Feminin',
+      circle: 'linear-gradient(135deg,#D4B8C0,#C4A8B0)',
+      fold: 'linear-gradient(180deg,#BEA0AA,#A88898)',
+      body: 'linear-gradient(180deg,#D4B8C0,#B89AA4)',
+      bg: 'linear-gradient(135deg,#F0E8EB,#E4D4D8)'
+    }
+  };
+
+  document.querySelectorAll('.color-swatch').forEach(swatch => {
+    swatch.addEventListener('click', () => {
+      const color = swatch.dataset.color;
+      const data = colorData[color];
+
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      swatch.classList.add('active');
+
+      document.getElementById('activeColorName').textContent = data.name;
+      document.getElementById('activeColorDesc').textContent = data.desc;
+      document.getElementById('colorNameText').textContent = data.name;
+      document.getElementById('hijabCircle').style.background = data.circle;
+      document.getElementById('hijabFold').style.background = data.fold;
+      document.getElementById('hijabBody').style.background = data.body;
+      document.getElementById('productMainImg').style.background = data.bg;
+
+      // Update WA message with color
+      const waBtn = document.querySelector('.btn-buy-wa');
+      waBtn.href = `https://wa.me/6281234567890?text=Halo%20Nura!%20Saya%20ingin%20memesan%20Ciput%20Inner%20Hijab%20Nura%20Silk%20Series.%20Warna%20pilihan%20saya%3A%20${encodeURIComponent(data.name)}`;
+    });
+  });
+
+  // Marquee duplicate for seamless loop
+  const track = document.getElementById('marqueeTrack');
+  track.innerHTML += track.innerHTML;
+</script>
+</body>
+</html>
